@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign up</title>
+    <style>
+        body { font-family: Arial; max-width: 400px; margin: 60px auto; }
+        input { width: 100%; padding: 8px; margin-bottom: 12px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <h1>Create an account</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Sign up</button>
+    </form>
+    <p>Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</body>
+</html>
