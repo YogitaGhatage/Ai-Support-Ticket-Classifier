@@ -16,11 +16,13 @@ Python, Django, Django REST Framework, SQLite, Google Gemini API, Chart.js
 
 ## Screenshots
 
-Dashboard - (<img width="1917" height="1027" alt="Dashboard png" src="https://github.com/user-attachments/assets/12880e3e-011d-4a5c-bc4e-8f55548a0cc8" />)
-SignIn - (<img width="1917" height="1031" alt="SignIn" src="https://github.com/user-attachments/assets/0c8f189e-2bb1-4274-86c6-85b660e3023a" />)
-Login - (<img width="1917" height="1030" alt="LogIn" src="https://github.com/user-attachments/assets/9fc66990-4da0-4548-85fa-7332f85a5114" />)
-TicketList - (<img width="1917" height="1030" alt="TicketList" src="https://github.com/user-attachments/assets/8f0fe6b1-7405-4ee8-8927-e273c04e4a77" />)
-UserAccount - (<img width="1912" height="1031" alt="UserAccount" src="https://github.com/user-attachments/assets/004e87b3-f3bc-4c47-ad7d-5a32c8112f03" />)
+Ticket - (<img width="1916" height="1027" alt="image" src="https://github.com/user-attachments/assets/f597eb42-f49e-407a-9917-941dc8ce7417" />)
+
+Dashboard - (<img width="1861" height="1030" alt="image" src="https://github.com/user-attachments/assets/c1bab2ea-82f3-4bd4-b2c0-0d95ed50c293" />)
+
+Add New Ticket - (<img width="1917" height="1031" alt="image" src="https://github.com/user-attachments/assets/7e68f944-2bdc-403b-a3b0-99e1ba978524" />)
+
+API - (<img width="1917" height="1031" alt="image" src="https://github.com/user-attachments/assets/0b8f8477-50b7-4dcd-81cf-58eb148ab52b" />)
 
 ## Run locally
 1. git clone <your repo url>
