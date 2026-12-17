@@ -1,39 +1,66 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Tickets</title>
-    <style>
-        body { font-family: Arial; max-width: 900px; margin: 40px auto; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-        .high { color: #c00; font-weight: bold; }
-        .medium { color: #d80; }
-        .low { color: #080; }
-    </style>
-</head>
-<body>
-    <h1>All Tickets</h1>
-    {% if has_pending %}<meta http-equiv="refresh" content="3">{% endif %}
-    <p>
-        <a href="{% url 'submit_ticket' %}">+ New ticket</a> |
-        <a href="{% url 'dashboard' %}">Dashboard</a>
-        <form method="post" action="{% url 'logout' %}" style="display:inline">
-        {% csrf_token %}<button type="submit">Log out</button>
-        </form>
-    </p>
-    <table>
-        <tr><th>Title</th><th>Category</th><th>Urgency</th><th>AI Summary</th><th>Created</th></tr>
-        {% for t in tickets %}
-        <tr>
-            <td>{{ t.title }}</td>
-            <td>{% if t.status == "pending" %}⏳ Classifying...{% else %}{{ t.get_category_display }}{% endif %}</td>
-            <td class="{{ t.urgency }}">{% if t.status == "pending" %}-{% else %}{{ t.get_urgency_display }}{% endif %}</td>
-            <td>{% if t.status == "failed" %}AI classification failed{% else %}{{ t.ai_summary }}{% endif %}</td>
-            <td>{{ t.created_at|date:"d M, H:i" }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="5">No tickets yet.</td></tr>
-        {% endfor %}
-    </table>
-</body>
-</html>
+{% extends "tickets/base.html" %}
+
+{% block title %}Tickets · TicketAI{% endblock %}
+
+{% block extra_head %}
+{% if has_pending %}<meta http-equiv="refresh" content="3">{% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My tickets</h1>
+    <a href="{% url 'submit_ticket' %}" class="btn btn-primary">+ New ticket</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Urgency</th>
+                    <th>AI summary</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for t in tickets %}
+                <tr>
+                    <td class="fw-semibold">{{ t.title }}</td>
+                    <td>
+                        {% if t.status == "pending" %}
+                            <span class="spinner-border spinner-border-sm text-secondary"></span>
+                            <span class="text-muted">Classifying...</span>
+                        {% elif t.status == "failed" %}
+                            <span class="badge text-bg-secondary">Unclassified</span>
+                        {% else %}
+                            <span class="badge bg-primary-subtle text-primary-emphasis">{{ t.get_category_display }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if t.status == "done" %}
+                            {% if t.urgency == "high" %}<span class="badge text-bg-danger">High</span>
+                            {% elif t.urgency == "medium" %}<span class="badge text-bg-warning">Medium</span>
+                            {% else %}<span class="badge text-bg-success">Low</span>{% endif %}
+                        {% else %}
+                            <span class="text-muted">-</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-muted">
+                        {% if t.status == "failed" %}AI classification failed{% else %}{{ t.ai_summary }}{% endif %}
+                    </td>
+                    <td class="text-nowrap text-muted">{{ t.created_at|date:"d M, H:i" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-5">
+                        No tickets yet. <a href="{% url 'submit_ticket' %}">Submit your first one</a>.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
